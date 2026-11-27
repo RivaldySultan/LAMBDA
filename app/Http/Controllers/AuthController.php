@@ -15,10 +15,7 @@ class AuthController extends Controller
     public function showLoginForm()
     {
         if (Auth::check()) {
-            if (Auth::user()->role === 'admin') {
-                return redirect()->route('dashboard');
-            }
-            return redirect()->route('pegawai.portal');
+            return redirect()->route('dashboard');
         }
 
         return view('login');
@@ -61,11 +58,7 @@ class AuthController extends Controller
         Auth::login($user, $request->boolean('remember'));
         $request->session()->regenerate();
 
-        if ($user->role === 'admin') {
-            return redirect()->intended(route('dashboard'));
-        }
-
-        return redirect()->route('pegawai.portal');
+        return redirect()->intended(route('dashboard'));
     }
 
     /**

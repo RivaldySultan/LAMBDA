@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Laporan;
+use App\Models\Bidang;
+use App\Models\Survei;
 use App\Models\User;
 use Illuminate\Http\Request;
 
@@ -10,16 +12,74 @@ class ModulController extends Controller
 {
     public function teknis()
     {
-        return view('modules.teknis');
+        $bidangs = Bidang::orderBy('kode')->get();
+
+        return view('modules.teknis', compact('bidangs'));
+    }
+
+    public function storeBidang(Request $request)
+    {
+        $validated = $request->validate([
+            'kode' => 'required|string|max:50|unique:bidangs,kode',
+            'nama' => 'required|string|max:255',
+            'koordinator' => 'nullable|string|max:255',
+            'status' => 'required|in:aktif,nonaktif',
+        ]);
+
+        Bidang::create($validated);
+
+        return redirect()->route('teknis.index')->with('success', 'Bidang berhasil ditambahkan.');
     }
 
     public function survei()
     {
-        return view('modules.survei');
+        $surveis = Survei::orderBy('created_at', 'desc')->get();
+
+        return view('modules.survei', compact('surveis'));
+    }
+
+    public function storeSurvei(Request $request)
+    {
+        $validated = $request->validate([
+            'kode' => 'required|string|max:50|unique:surveis,kode',
+            'nama' => 'required|string|max:255',
+            'periode' => 'required|string|max:100',
+            'status' => 'required|in:direncanakan,berjalan,selesai',
+        ]);
+
+        Survei::create($validated);
+
+        return redirect()->route('survei.index')->with('success', 'Agenda survei berhasil ditambahkan.');
+    }
+
+    public function updateSurvei(Request $request, int $id)
+    {
+        $survei = Survei::findOrFail($id);
+        $validated = $request->validate([
+            'kode' => 'required|string|max:50|unique:surveis,kode,' . $survei->id,
+            'nama' => 'required|string|max:255',
+            'periode' => 'required|string|max:100',
+            'status' => 'required|in:direncanakan,berjalan,selesai',
+        ]);
+
+        $survei->update($validated);
+
+        return redirect()->route('survei.index')->with('success', 'Agenda survei berhasil diperbarui.');
+    }
+
+    public function destroySurvei(int $id)
+    {
+        Survei::findOrFail($id)->delete();
+
+        return redirect()->route('survei.index')->with('success', 'Agenda survei berhasil dihapus.');
     }
 
     public function laporan(Request $request)
     {
+        if (auth()->user()->role !== 'admin') {
+            return redirect()->route('pegawai.portal');
+        }
+
         $pegawai = User::where('role', 'pegawai')->get();
         $userId = $request->query('user_id');
         $tanggal = $request->query('tanggal');
@@ -35,6 +95,10 @@ class ModulController extends Controller
 
     public function cetak(Request $request)
     {
+        if (auth()->user()->role !== 'admin') {
+            return redirect()->route('pegawai.cetak');
+        }
+
         $pegawai = User::where('role', 'pegawai')->get();
         $userId = $request->query('user_id', $pegawai->first()?->id);
         $bulan = $request->query('bulan', date('Y-m'));

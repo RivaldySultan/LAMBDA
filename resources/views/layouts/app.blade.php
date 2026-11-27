@@ -141,73 +141,124 @@
             border: 1px solid #fecaca;
             color: #991b1b;
         }
+
+        .menu-toggle {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border: 1px solid #475569;
+            border-radius: 8px;
+            background: #334155;
+            color: white;
+            cursor: pointer;
+        }
+        .menu-toggle svg { width: 21px; height: 21px; }
+        .sidebar-backdrop { display: none; }
+
+        @media screen and (max-width: 760px) {
+            body { height: 100vh; height: 100dvh; }
+
+            .sidebar {
+                position: fixed;
+                z-index: 1100;
+                top: 0;
+                bottom: 0;
+                left: 0;
+                width: min(280px, 85vw);
+                height: 100vh;
+                height: 100dvh;
+                transform: translateX(-100%);
+                transition: transform 0.2s ease;
+            }
+            body.sidebar-open { overflow: hidden; }
+            body.sidebar-open .sidebar { transform: translateX(0); }
+            .sidebar-backdrop {
+                position: fixed;
+                inset: 0;
+                z-index: 1090;
+                border: 0;
+                background: rgba(15, 23, 42, 0.55);
+            }
+            body.sidebar-open .sidebar-backdrop { display: block; }
+
+            .main-wrapper { width: 100%; }
+            .header {
+                min-height: 64px;
+                height: auto;
+                padding: 10px 14px;
+                gap: 10px;
+            }
+            .header-left { gap: 9px; min-width: 0; }
+            .menu-toggle { display: inline-flex; flex-shrink: 0; }
+            .header-title { font-size: 0.95rem; }
+            .header-right { gap: 10px; min-width: 0; }
+            .user-tag { max-width: 34vw; }
+            .user-name, .user-role {
+                max-width: 100%;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+            .btn-logout { padding: 8px 10px; white-space: nowrap; }
+            .content { padding: 20px 14px; }
+            .content .top-cards { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+            .content .info-grid { grid-template-columns: 1fr !important; }
+            .content table {
+                display: block;
+                width: 100%;
+                max-width: 100%;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            .content th, .content td { white-space: nowrap; }
+            .modal-backdrop { padding: 12px; }
+            .modal-card { padding: 20px; }
+            .content .form-grid-2 { grid-template-columns: 1fr; gap: 0; }
+        }
+
+        @media screen and (max-width: 420px) {
+            .header { padding: 9px 10px; gap: 6px; }
+            .header-left { gap: 7px; }
+            .header-title { font-size: 0.82rem; }
+            .header-right { gap: 7px; }
+            .user-tag { max-width: 29vw; }
+            .user-name { font-size: 0.76rem; }
+            .user-role { font-size: 0.62rem; }
+            .btn-logout { padding: 7px 8px; font-size: 0.72rem; }
+            .content { padding: 16px 10px; }
+            .content .top-cards { grid-template-columns: 1fr; }
+            .modal-card { padding: 16px; }
+        }
+
+        @media screen and (max-width: 360px) {
+            .header-title { font-size: 0.75rem; }
+            .user-tag { max-width: 22vw; }
+            .user-role { display: none; }
+            .btn-logout { gap: 4px; padding: 7px; font-size: 0.68rem; }
+        }
     </style>
 </head>
 <body>
 
     <!-- Sidebar -->
-    <aside class="sidebar">
+    <aside class="sidebar" id="app-sidebar">
         <div class="sidebar-top">
             <div class="sidebar-brand">
                 <h2>LAMBDA</h2>
                 <p>Aplikasi Pelaporan Harian</p>
             </div>
             <nav class="sidebar-menu">
-                <!-- Dashboard -->
-                <a href="{{ route('dashboard') }}" class="menu-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">
-                    <svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
-                    </svg>
-                    Dashboard
-                </a>
-                
-                <!-- Kelola Pengguna -->
-                <a href="{{ route('pengguna.index') }}" class="menu-item {{ request()->routeIs('pengguna.index') ? 'active' : '' }}">
-                    <svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z" />
-                    </svg>
-                    Kelola Pengguna
-                </a>
-
-                <!-- Kelola Teknis -->
-                <a href="{{ route('teknis.index') }}" class="menu-item {{ request()->routeIs('teknis.index') ? 'active' : '' }}">
-                    <svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17 17.25 21A2.652 2.652 0 0 0 21 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 1 1-3.586-3.586l6.837-5.63m5.108-.223.492-.492a2.652 2.652 0 1 0-3.75-3.75l-.492.492m3.75 3.75-3.75-3.75" />
-                    </svg>
-                    Kelola Teknis
-                </a>
-
-                <!-- Kelola Survei -->
-                <a href="{{ route('survei.index') }}" class="menu-item {{ request()->routeIs('survei.index') ? 'active' : '' }}">
-                    <svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z" />
-                    </svg>
-                    Kelola Survei
-                </a>
-
-                <!-- Laporan -->
-                <a href="{{ route('laporan.index') }}" class="menu-item {{ request()->routeIs('laporan.index') ? 'active' : '' }}">
-                    <svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
-                    </svg>
-                    Laporan
-                </a>
-
-                <!-- Cetak -->
-                <a href="{{ route('cetak.index') }}" class="menu-item {{ request()->routeIs('cetak.index') ? 'active' : '' }}">
-                    <svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0 1 10.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0 .229 2.523a1.125 1.125 0 0 1-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0 0 21 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 0 0-1.913-.247M6.34 18H5.25A2.25 2.25 0 0 1 3 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 0 1 1.913-.247m10.5 0a48.536 48.536 0 0 0-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.656h10.5Z" />
-                    </svg>
-                    Cetak
-                </a>
-
-                <!-- Info BPS -->
-                <a href="{{ route('info.index') }}" class="menu-item {{ request()->routeIs('info.index') ? 'active' : '' }}">
-                    <svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z" />
-                    </svg>
-                    Info BPS
-                </a>
+                <a href="{{ route('dashboard') }}" class="menu-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">Dashboard</a>
+                @if(Auth::user()->role === 'admin')
+                    <a href="{{ route('pengguna.index') }}" class="menu-item {{ request()->routeIs('pengguna.*') ? 'active' : '' }}">Kelola Pengguna</a>
+                    <a href="{{ route('teknis.index') }}" class="menu-item {{ request()->routeIs('teknis.*') ? 'active' : '' }}">Kelola Teknis</a>
+                    <a href="{{ route('survei.index') }}" class="menu-item {{ request()->routeIs('survei.*') ? 'active' : '' }}">Kelola Survei</a>
+                @endif
+                <a href="{{ route('laporan.index') }}" class="menu-item {{ request()->routeIs('laporan.index') || request()->routeIs('pegawai.portal') ? 'active' : '' }}">Laporan</a>
+                <a href="{{ route('cetak.index') }}" class="menu-item {{ request()->routeIs('cetak.index') || request()->routeIs('pegawai.cetak') ? 'active' : '' }}">Cetak</a>
+                <a href="{{ route('info.index') }}" class="menu-item {{ request()->routeIs('info.index') ? 'active' : '' }}">Info BPS</a>
             </nav>
         </div>
         
@@ -216,12 +267,18 @@
             <p>BADAN PUSAT STATISTIK<br>KOTA SUKABUMI</p>
         </div>
     </aside>
+    <button type="button" class="sidebar-backdrop" aria-label="Tutup menu navigasi"></button>
 
     <!-- Main Wrapper -->
     <div class="main-wrapper">
         <header class="header">
             <div class="header-left">
-                <div class="header-title">Dashboard Admin</div>
+                <button type="button" class="menu-toggle" aria-label="Buka menu navigasi" aria-controls="app-sidebar" aria-expanded="false">
+                    <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                    </svg>
+                </button>
+                <div class="header-title">{{ Auth::user()->role === 'admin' ? 'Dashboard Admin' : 'LAMBDA Pegawai' }}</div>
             </div>
             
             <div class="header-right">
@@ -255,9 +312,42 @@
                 </div>
             @endif
 
+            @if($errors->any())
+                <div class="alert-flash alert-flash-error">
+                    <ul style="padding-left: 18px;">
+                        @foreach($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
             @yield('content')
         </main>
     </div>
 
+    <script>
+        (() => {
+            const menuToggle = document.querySelector('.menu-toggle');
+            const sidebarBackdrop = document.querySelector('.sidebar-backdrop');
+
+            function setSidebarOpen(isOpen) {
+                document.body.classList.toggle('sidebar-open', isOpen);
+                menuToggle.setAttribute('aria-expanded', String(isOpen));
+                menuToggle.setAttribute('aria-label', isOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+            }
+
+            menuToggle.addEventListener('click', () => {
+                setSidebarOpen(!document.body.classList.contains('sidebar-open'));
+            });
+            sidebarBackdrop.addEventListener('click', () => setSidebarOpen(false));
+            document.querySelectorAll('.sidebar .menu-item').forEach((item) => {
+                item.addEventListener('click', () => setSidebarOpen(false));
+            });
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape') setSidebarOpen(false);
+            });
+        })();
+    </script>
 </body>
 </html>

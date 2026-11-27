@@ -388,6 +388,54 @@
             cursor: pointer;
         }
         .btn-primary:hover { background-color: #334155; }
+
+        @media screen and (max-width: 700px) {
+            .header {
+                padding: 12px 14px;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+            .header-brand { gap: 10px; }
+            .header-brand img { width: 36px; }
+            .header-brand h1 { font-size: 1rem; }
+            .header-brand p { font-size: 0.68rem; }
+            .header-actions {
+                width: 100%;
+                justify-content: flex-end;
+                gap: 7px;
+            }
+            .user-meta { display: none; }
+            .btn-header, .btn-logout {
+                padding: 8px 9px;
+                font-size: 0.72rem;
+                white-space: nowrap;
+            }
+            .container { padding: 18px 12px; }
+            .card { padding: 18px; margin-bottom: 20px; }
+            .form-grid-2, #detFotoContainer { grid-template-columns: 1fr !important; gap: 0; }
+            .location-info-bar { align-items: flex-start; flex-direction: column; gap: 10px; }
+            .section-header-row { align-items: flex-start; flex-direction: column; gap: 12px; }
+            .btn-submit { width: 100%; justify-content: center; }
+            .modal { padding: 12px; }
+            .modal-content { padding: 18px; }
+            .modal-actions { flex-wrap: wrap; }
+            .modal-actions button { flex: 1 1 140px; }
+            .container table {
+                display: block;
+                width: 100%;
+                max-width: 100%;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            .container th, .container td { white-space: nowrap; }
+        }
+
+        @media screen and (max-width: 380px) {
+            .header-actions { justify-content: space-between; }
+            .btn-header, .btn-logout { padding: 8px 7px; font-size: 0.68rem; }
+            .container { padding-right: 10px; padding-left: 10px; }
+            .card { padding: 14px; }
+        }
     </style>
 </head>
 <body>

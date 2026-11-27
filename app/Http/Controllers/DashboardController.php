@@ -13,6 +13,27 @@ class DashboardController extends Controller
      */
     public function index()
     {
+        if (auth()->user()->role !== 'admin') {
+            $user = auth()->user();
+            $jumlahLaporanBulanIni = Laporan::where('user_id', $user->id)
+                ->whereYear('tanggal', now()->year)
+                ->whereMonth('tanggal', now()->month)
+                ->count();
+            $laporanMenunggu = Laporan::where('user_id', $user->id)
+                ->where('status', 'submitted')
+                ->count();
+            $laporanTerbaru = Laporan::where('user_id', $user->id)
+                ->latest('tanggal')
+                ->limit(5)
+                ->get();
+
+            return view('pegawai.dashboard', compact(
+                'jumlahLaporanBulanIni',
+                'laporanMenunggu',
+                'laporanTerbaru'
+            ));
+        }
+
         $totalPegawai = User::where('role', 'pegawai')->count();
         $totalPengguna = User::count();
         $pegawaiAktif = User::where('role', 'pegawai')->where('is_active', true)->count();

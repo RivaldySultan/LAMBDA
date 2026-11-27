@@ -6,7 +6,7 @@
     <p style="font-size: 0.88rem; color: #64748b;">Profil satuan kerja, saluran bantuan teknis, dan informasi instansi</p>
 </div>
 
-<div style="display: grid; grid-template-columns: 2fr 1fr; gap: 24px;">
+<div class="info-grid" style="display: grid; grid-template-columns: 2fr 1fr; gap: 24px;">
     <div style="background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 28px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
         <h3 style="font-size: 1.15rem; font-weight: 700; color: #0f172a; margin-bottom: 12px;">Badan Pusat Statistik Kota Sukabumi</h3>
         <p style="font-size: 0.92rem; color: #475569; line-height: 1.6; margin-bottom: 20px;">

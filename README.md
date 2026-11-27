@@ -156,7 +156,7 @@ php artisan serve
 
 ## 2. Kredensial Akun Bawaan (*Default Accounts*)
 
-Aplikasi menggunakan autentikasi fleksibel: Pengguna dapat login menggunakan **Username** ataupun **NIP** dengan kata sandi bawaan yang sama: **`password123`**.
+Aplikasi menggunakan autentikasi fleksibel: Pengguna dapat login menggunakan **Username** ataupun **NIP** dengan kata sandi bawaan yang sama: **`password123`**. Setelah login, admin masuk ke dashboard admin dan pegawai masuk ke dashboard pegawai.
 
 ### A. Akun Administrator
 | Parameter | Kredensial Login |
@@ -168,7 +168,7 @@ Aplikasi menggunakan autentikasi fleksibel: Pengguna dapat login menggunakan **U
 | **Role & Akses** | `admin` — Mengarahkan ke Dashboard Utama & Modul Pengelolaan (`/dashboard`) |
 
 ### B. Akun Staf Pegawai BPS
-Pengguna dengan role pegawai akan otomatis diarahkan ke **Portal Pegawai** (`/portal-pegawai`):
+Pengguna dengan role pegawai akan otomatis diarahkan ke **Dashboard Pegawai** (`/dashboard`). Menu laporan membuka **Portal Pegawai** (`/portal-pegawai`):
 
 | Nama Pegawai | Username Login | NIP Login | Jabatan | Status TTD Digital |
 |---|---|---|---|:---:|
@@ -183,18 +183,20 @@ Pengguna dengan role pegawai akan otomatis diarahkan ke **Portal Pegawai** (`/po
 
 ## 3. Fitur Utama & Alur Penggunaan
 
-### 📱 A. Alur Kerja Portal Pegawai (`/portal-pegawai`)
-1. **Presensi & Pelaporan Harian**:
+### 📱 A. Alur Kerja Pegawai (`/dashboard`, `/portal-pegawai`)
+1. **Dashboard Pegawai**: Melihat jumlah laporan bulan ini, laporan yang menunggu verifikasi, dan laporan terbaru.
+2. **Laporan Perjalanan Dinas**: Membuat laporan, melampirkan bukti perjalanan, dan melihat riwayat laporan pribadi.
+3. **Presensi & Pelaporan Harian**:
    - Pegawai melihat banner status di bagian atas: apakah sudah melapor hari ini, menunggu verifikasi, disetujui, atau perlu perbaikan.
    - Pegawai mengisi rincian waktu kerja (Waktu 1 s.d. Waktu 6).
-2. **Geotagging Satelit GPS**:
+4. **Geotagging Satelit GPS**:
    - Browser akan meminta izin akses lokasi (*Allow Location Access*). Koordinat garis lintang (*latitude*) dan garis bujur (*longitude*) terdeteksi otomatis sebagai bukti otentik kehadiran fisik di pos lapangan.
-3. **Unggah Bukti Lapangan (1–2 Foto)**:
+5. **Unggah Bukti Lapangan (1–2 Foto)**:
    - *Foto 1*: Swafoto (*selfie*) presensi lapangan langsung dari kamera ponsel atau file galeri.
    - *Foto 2 (Opsional)*: Dokumentasi wawancara responden survei, karcis/tiket perjalanan dinas, atau berkas Surat Perintah Tugas (SPT).
-4. **Kelola Profil & Tanda Tangan Mandiri**:
+6. **Kelola Profil & Tanda Tangan Mandiri**:
    - Melalui tombol **"Profil & TTD"**, pegawai dapat memperbarui profil, mengganti password pribadi, dan mengunggah pindaian tanda tangan digital transparan (PNG/JPG).
-5. **Cetak Mandiri Catatan Kinerja Harian (`/portal-pegawai/cetak`)**:
+7. **Cetak Mandiri Catatan Kinerja Harian (`/portal-pegawai/cetak`)**:
    - Pegawai dapat langsung mencetak lembar CKH bulanan mereka dengan Kop Surat resmi BPS Kota Sukabumi, tanda tangan digital ganda, serta lampiran galeri foto bukti dinas.
 
 ### 🖥️ B. Alur Kerja Administrator (`/dashboard`)
@@ -202,6 +204,8 @@ Pengguna dengan role pegawai akan otomatis diarahkan ke **Portal Pegawai** (`/po
 2. **Kelola Pengguna (`/kelola-pengguna`)**: Menambah akun staf baru, mengubah jabatan/NIP, reset kata sandi, dan menonaktifkan akun staf.
 3. **Verifikasi Laporan (`/laporan`)**: Memeriksa kesesuaian log jam kerja pegawai, meninjau foto selfie dan dokumentasi ukuran penuh, mengecek titik koordinat GPS di Google Maps, serta menyetujui (*Approve*) atau menolak (*Reject*) disertai catatan verifikasi.
 4. **Cetak Dokumen Kantor (`/cetak`)**: Mencetak lembar rekapitulasi dinas kantor berstandar tata naskah A4 dengan pilihan atasan penilai dan lampiran foto dokumentasi.
+5. **Kelola Survei (`/kelola-survei`)**: Menambah, mengubah, dan menghapus agenda survei beserta kode, periode, dan statusnya.
+6. **Info BPS (`/info-bps`)**: Melihat profil kantor dan kontak bantuan.
 
 ---
 
@@ -216,17 +220,20 @@ Pengguna dengan role pegawai akan otomatis diarahkan ke **Portal Pegawai** (`/po
 | `POST` | `/portal-pegawai/laporan` | `pegawai.laporan.store` | Pegawai | Simpan log harian, titik GPS, dan 2 foto bukti |
 | `POST` | `/portal-pegawai/profil` | `pegawai.profil.update` | Pegawai | Update profil, ubah password, unggah TTD |
 | `GET` | `/portal-pegawai/cetak` | `pegawai.cetak` | Pegawai | Cetak mandiri Catatan Kinerja Harian (CKH) |
-| `GET` | `/dashboard` | `dashboard` | Admin | Dashboard metrik & kalender kerja |
+| `GET` | `/dashboard` | `dashboard` | Admin/Pegawai | Dashboard monitoring admin atau ringkasan pegawai |
 | `GET` | `/kelola-pengguna` | `pengguna.index` | Admin | Tabel kelola akun pegawai (CRUD) |
 | `POST` | `/kelola-pengguna` | `pengguna.store` | Admin | Tambah akun pegawai baru |
 | `PUT` | `/kelola-pengguna/{id}` | `pengguna.update` | Admin | Simpan perubahan data pegawai |
 | `DELETE` | `/kelola-pengguna/{id}` | `pengguna.destroy` | Admin | Hapus data akun pegawai |
-| `GET` | `/laporan` | `laporan.index` | Admin | Filter & monitoring seluruh laporan pegawai |
+| `GET` | `/laporan` | `laporan.index` | Admin/Pegawai | Monitoring seluruh laporan atau buka laporan pribadi |
 | `POST` | `/laporan/{id}/verifikasi` | `laporan.verifikasi` | Admin | Setujui atau tolak laporan dinas pegawai |
-| `GET` | `/cetak` | `cetak.index` | Admin | Lembar cetak dokumen kinerja BPS A4 |
+| `GET` | `/cetak` | `cetak.index` | Admin/Pegawai | Cetak rekap kantor atau laporan pribadi |
 | `GET` | `/kelola-teknis` | `teknis.index` | Admin | Modul pengelolaan teknis statistik |
-| `GET` | `/kelola-survei` | `survei.index` | Admin | Modul instrumen sensus & survei lapangan |
-| `GET` | `/info-bps` | `info.index` | Admin | Profil kantor & kontak BPS Kota Sukabumi |
+| `GET` | `/kelola-survei` | `survei.index` | Admin | Kelola agenda survei |
+| `POST` | `/kelola-survei` | `survei.store` | Admin | Tambah agenda survei |
+| `PUT` | `/kelola-survei/{id}` | `survei.update` | Admin | Ubah agenda survei |
+| `DELETE` | `/kelola-survei/{id}` | `survei.destroy` | Admin | Hapus agenda survei |
+| `GET` | `/info-bps` | `info.index` | Admin/Pegawai | Profil kantor & kontak BPS Kota Sukabumi |
 
 ---
 
